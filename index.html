@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>هوای شهر من</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <main class="page">
+        <h1>هوای شهر من</h1>
+
+        <form id="search-form" class="search-form">
+            <label for="city">نام شهر</label>
+            <div class="search-fields">
+                <input id="city" name="city" type="search" dir="auto" placeholder="مثلاً تهران" autocomplete="off">
+                <button type="submit">جست‌وجو</button>
+            </div>
+        </form>
+        <p id="message" class="message" role="status" tabindex="-1"></p>
+
+        <fieldset id="recent-cities" class="recent-cities" hidden>
+            <legend>شهرهای اخیر</legend>
+            <div id="recent-cities-list"></div>
+        </fieldset>
+
+        <section id="city-results" class="city-results" aria-labelledby="city-results-heading" hidden>
+            <h2 id="city-results-heading">شهر را انتخاب کنید</h2>
+            <ul id="city-list"></ul>
+        </section>
+
+        <section id="current-weather" class="current-weather" aria-labelledby="current-city" hidden>
+            <div class="current-main">
+                <div>
+                    <p class="current-label">هوای فعلی</p>
+                    <h2 id="current-city"></h2>
+                    <p id="current-condition" class="condition"></p>
+                    <button id="unit-button" class="unit-button" type="button">نمایش دما به فارنهایت</button>
+                </div>
+                <div class="current-reading">
+                    <span id="current-icon" class="current-icon" aria-hidden="true"></span>
+                    <span class="current-temperature"><span id="current-temperature"></span><small id="current-unit"></small></span>
+                </div>
+            </div>
+            <dl class="weather-details">
+                <div>
+                    <dt>دمای احساسی</dt>
+                    <dd id="apparent-temperature"></dd>
+                </div>
+                <div>
+                    <dt>رطوبت</dt>
+                    <dd id="humidity"></dd>
+                </div>
+                <div>
+                    <dt>سرعت باد</dt>
+                    <dd id="wind-speed"></dd>
+                </div>
+            </dl>
+        </section>
+
+        <section id="forecast" class="forecast" aria-labelledby="forecast-heading" hidden>
+            <h2 id="forecast-heading">پیش‌بینی هفت‌روزه <small id="forecast-unit"></small></h2>
+            <ul id="forecast-days" class="forecast-days"></ul>
+        </section>
+    </main>
+
+    <template id="forecast-day-template">
+        <li class="forecast-day">
+            <h3></h3>
+            <span class="day-icon"></span>
+            <p class="day-temperatures"><span class="day-high"></span><span class="day-low"></span></p>
+            <p class="rain-chance"></p>
+        </li>
+    </template>
+</body>
+</html>

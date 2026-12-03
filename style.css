@@ -1,0 +1,305 @@
+/* عرض و ظاهر کلی صفحه */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #f3f6fa;
+    color: #17283e;
+    font: 1rem/1.65 Tahoma, Arial, sans-serif;
+}
+
+.page {
+    width: min(100% - 24px, 920px);
+    margin: 32px auto;
+}
+
+h1, h2, h3, p, dl, dd {
+    margin: 0;
+}
+
+h1 {
+    margin-bottom: 20px;
+    font-size: clamp(1.7rem, 5vw, 2.4rem);
+}
+
+/* فرم جست‌وجو و جای پیام‌های آن */
+.search-form label {
+    display: block;
+    margin-bottom: 6px;
+}
+
+.search-fields {
+    display: flex;
+    gap: 8px;
+}
+
+.search-fields input, .search-fields button {
+    min-height: 44px;
+    padding: 8px 14px;
+    border: 1px solid #b7c5d5;
+    border-radius: 8px;
+    font: inherit;
+}
+
+.search-fields input {
+    flex: 1;
+    min-width: 0;
+    color: inherit;
+    background: #fff;
+}
+
+.search-fields button {
+    border-color: #235483;
+    background: #235483;
+    color: #fff;
+    cursor: pointer;
+}
+
+.search-fields button:hover {
+    background: #193f65;
+}
+
+.search-fields button:disabled {
+    background: #526a82;
+    cursor: wait;
+}
+
+button:focus-visible, .search-fields input:focus-visible {
+    outline: 2px solid #235483;
+    outline-offset: 3px;
+}
+
+.message {
+    min-height: 1.65em;
+    margin: 8px 0 16px;
+    color: #475b70;
+    font-size: 0.88rem;
+}
+
+.message.error {
+    color: #992d24;
+}
+
+/* گزینه‌های انتخاب شهر در جست‌وجوهای چندنتیجه‌ای */
+.city-results {
+    margin-bottom: 16px;
+}
+
+.city-results h2 {
+    margin-bottom: 6px;
+    font-size: 1rem;
+}
+
+.city-results ul {
+    display: grid;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.city-results button {
+    width: 100%;
+    padding: 8px 14px;
+    border: 1px solid #b7c5d5;
+    border-radius: 8px;
+    background: #fff;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+}
+
+.city-results button:hover {
+    background: #e7f0f9;
+}
+
+/* نام طولانی شهر یا استان در نمایشگر باریک می‌شکند. */
+.city-results button, .recent-cities button, .current-main h2 {
+    overflow-wrap: anywhere;
+}
+
+/* دکمه‌های شهرهای اخیر زیر فرم در عرض کم به خط بعد می‌روند. */
+.recent-cities {
+    min-width: 0;
+    margin: 0 0 16px;
+    padding: 0;
+    border: 0;
+}
+
+.recent-cities legend {
+    margin-bottom: 6px;
+    padding: 0;
+    font-size: 0.9rem;
+}
+
+#recent-cities-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.recent-cities button, .unit-button {
+    max-width: 100%;
+    padding: 4px 10px;
+    border: 1px solid currentColor;
+    border-radius: 6px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: 0.85rem;
+    cursor: pointer;
+}
+
+.recent-cities button:disabled {
+    cursor: wait;
+    opacity: 0.65;
+}
+
+/* کارت اصلی، دمای فعلی و جزئیات هوا */
+.current-weather {
+    padding: clamp(16px, 4vw, 30px);
+    border-radius: 16px;
+    background: #dcecfb;
+}
+
+.current-main, .current-reading {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.current-main {
+    justify-content: space-between;
+}
+
+.current-label, .weather-details dt {
+    color: #405b74;
+    font-size: 0.86rem;
+}
+
+.current-main h2 {
+    font-size: clamp(1.45rem, 5vw, 2.1rem);
+}
+
+.condition {
+    margin-top: 4px;
+}
+
+/* دکمهٔ تغییر یکا در هر دو رنگ کارت خوانا می‌ماند. */
+.unit-button {
+    margin-top: 8px;
+}
+
+.current-icon {
+    font-size: clamp(2.5rem, 9vw, 4rem);
+}
+
+.current-temperature {
+    font-size: clamp(2rem, 7vw, 3.25rem);
+    line-height: 1.2;
+}
+
+.current-temperature small {
+    font-size: 0.95rem;
+}
+
+.weather-details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 30px;
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid #b7d0e7;
+}
+
+/* رنگ کارت اصلی وقتی در شهر انتخاب‌شده شب است */
+.current-weather.night {
+    background: #203851;
+    color: #f0f6ff;
+}
+
+.current-weather.night .current-label, .current-weather.night dt {
+    color: #c1d5e9;
+}
+
+.current-weather.night .weather-details {
+    border-color: #506d89;
+}
+
+/* پیش‌بینی هفت روز در نمایشگر پهن */
+.forecast {
+    margin-top: 24px;
+}
+
+.forecast h2 {
+    margin-bottom: 10px;
+    font-size: 1.2rem;
+}
+
+.forecast h2 small {
+    font-weight: normal;
+}
+
+.forecast-days {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.forecast-day {
+    padding: 12px 4px;
+    border: 1px solid #d5e0ec;
+    border-radius: 10px;
+    background: #fff;
+    text-align: center;
+}
+
+.forecast-day h3, .day-temperatures, .rain-chance {
+    font-size: 0.8rem;
+}
+
+.day-icon {
+    display: block;
+    margin: 5px 0;
+    font-size: 1.45rem;
+}
+
+/* کد ناشناخته با متن در جای نماد نشان داده می‌شود. */
+.day-icon:not([role]) {
+    font-size: 0.8rem;
+}
+
+.day-temperatures span {
+    display: block;
+}
+
+.rain-chance {
+    margin-top: 5px;
+    color: #405b74;
+}
+
+/* زیر ۶۰۰ پیکسل کارت‌ها در یک ستون می‌آیند. */
+@media (width < 600px) {
+    .page {
+        margin-top: 20px;
+    }
+
+    .forecast-days {
+        grid-template-columns: 1fr;
+    }
+
+    .forecast-day {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) minmax(0, 1fr);
+        align-items: center;
+        gap: 6px;
+        padding: 8px;
+    }
+}
