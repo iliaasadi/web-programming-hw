@@ -1,0 +1,377 @@
+/* رنگ‌ها، تایپوگرافی و اندازهٔ صفحه */
+:root {
+    color-scheme: light;
+    --ink: #172635;
+    --muted: #4b5e70;
+    --line: #d3dee7;
+    --accent: #135c6a;
+    --accent-dark: #0e4752;
+    --page: #eff4f7;
+    --surface: #fff;
+    --up: #176444;
+    --down: #9c2c32;
+    --pending: #775206;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    margin: 0;
+    background: var(--page);
+    color: var(--ink);
+    font: 1rem/1.65 Tahoma, Arial, sans-serif;
+}
+
+.shell {
+    width: min(1120px, calc(100% - 32px));
+    margin-inline: auto;
+}
+
+main.shell {
+    padding-block: 24px 40px;
+}
+
+h1, h2, p, dl, dd {
+    margin: 0;
+}
+
+h1 {
+    font-size: clamp(1.15rem, 3.2vw, 1.65rem);
+}
+
+h2 {
+    font-size: 1.15rem;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+/* سربرگ و وضعیت نشست */
+.masthead {
+    background: #142a39;
+    color: #fff;
+    border-block-end: 4px solid #489e98;
+}
+
+.masthead-inner, .session-tools, .section-header, .actions, .monitor-header {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+}
+
+.masthead-inner, .section-header, .monitor-header {
+    justify-content: space-between;
+}
+
+.masthead-inner {
+    min-height: 76px;
+    padding-block: 12px;
+}
+
+.session-tools {
+    min-width: 0;
+}
+
+.endpoint {
+    color: #d3e2e8;
+    font-size: 0.82rem;
+    overflow-wrap: anywhere;
+}
+
+/* پنل‌ها و ورودی‌های فرم */
+.panel-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    align-items: start;
+}
+
+#dashboard > * + * {
+    margin-block-start: 16px;
+}
+
+.panel {
+    min-width: 0;
+    padding: clamp(14px, 3vw, 24px);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--surface);
+}
+
+form {
+    margin-block-start: 14px;
+}
+
+fieldset {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+label, legend {
+    font-weight: 700;
+}
+
+label {
+    display: block;
+    margin-block-end: 4px;
+    font-size: 0.9rem;
+}
+
+#auth input {
+    margin-block-end: 12px;
+}
+
+input, select, button {
+    min-height: 42px;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    font: inherit;
+}
+
+input, select {
+    width: 100%;
+    min-width: 0;
+    padding: 6px 10px;
+    color: inherit;
+    background: #fbfcfe;
+}
+
+input[readonly] {
+    background: #edf2f5;
+    color: var(--muted);
+}
+
+button {
+    padding: 6px 14px;
+    border-color: var(--accent);
+    background: var(--accent);
+    color: #fff;
+    cursor: pointer;
+    font-weight: 700;
+}
+
+button:hover {
+    background: var(--accent-dark);
+}
+
+.secondary {
+    border-color: var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 0.88rem;
+}
+
+.secondary:hover {
+    background: #e7f2f4;
+}
+
+:disabled {
+    opacity: 0.65;
+    cursor: default;
+}
+
+:focus-visible {
+    outline: 2px solid #2b788a;
+    outline-offset: 3px;
+}
+
+.masthead :focus-visible {
+    outline-color: #9adce1;
+}
+
+small, .muted, dt {
+    color: var(--muted);
+}
+
+#auth small {
+    display: block;
+    margin: -8px 0 10px;
+}
+
+.form-grid, .report-form {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr);
+    gap: 10px;
+    align-items: end;
+}
+
+.report-form {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) auto;
+}
+
+.actions {
+    margin-block-start: 12px;
+}
+
+/* پیام‌ها و وضعیت آدرس‌ها با رنگ و متن */
+.message {
+    margin-block-start: 10px;
+    color: var(--muted);
+    overflow-wrap: anywhere;
+}
+
+.message:empty {
+    margin: 0;
+}
+
+.message.error {
+    color: var(--down);
+}
+
+.message.success {
+    color: var(--up);
+}
+
+#config-message {
+    margin: 0 0 16px;
+}
+
+.mock-note {
+    margin-block-end: 16px;
+    padding: 8px 12px;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    background: #e6f0f3;
+    color: var(--muted);
+}
+
+.monitor-list, .alerts-list {
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+.monitor-list {
+    display: grid;
+    gap: 12px;
+}
+
+.monitor-list:not(:empty) {
+    margin-block-start: 14px;
+}
+
+.monitor, .alerts-list > li {
+    padding: 12px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: #f7fafb;
+}
+
+.monitor-address {
+    min-width: 0;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.status {
+    padding: 2px 8px;
+    border-radius: 5px;
+    background: #e3eaf0;
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+.status.up {
+    color: var(--up);
+    background: #dff3e8;
+}
+
+.status.down {
+    color: var(--down);
+    background: #fbe4e6;
+}
+
+.status.pending {
+    color: var(--pending);
+    background: #fff1ce;
+}
+
+.monitor-details, .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(126px, 1fr));
+    gap: 8px 12px;
+    margin-block: 12px;
+}
+
+dt {
+    font-size: 0.85rem;
+}
+
+dd {
+    font-weight: 700;
+}
+
+/* نمودار مقایسهٔ موفق و ناموفق و فهرست هشدارها */
+.stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.stats > div {
+    padding: 8px;
+    background: var(--page);
+    border-radius: 6px;
+}
+
+.stats dd {
+    font-size: 1.35rem;
+}
+
+.chart {
+    display: grid;
+    gap: 6px;
+}
+
+.chart > div {
+    display: grid;
+    align-items: center;
+    grid-template-columns: 56px minmax(0, 1fr);
+    gap: 8px;
+}
+
+.track, .bar {
+    height: 10px;
+    border-radius: 8px;
+}
+
+.track {
+    background: #e1e9ee;
+}
+
+.bar.success {
+    background: var(--up);
+}
+
+.bar.danger {
+    background: var(--down);
+}
+
+.alerts-list > li {
+    margin-block-start: 8px;
+    border-inline-start: 3px solid var(--down);
+}
+
+/* در نمایشگر باریک فرم‌ها و پنل‌ها زیر هم قرار می‌گیرند. */
+@media (width < 700px) {
+    .panel-grid, .form-grid, .report-form {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .report-form button {
+        justify-self: start;
+    }
+}

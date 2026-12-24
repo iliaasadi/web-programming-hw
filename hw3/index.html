@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>داشبورد پایش HTTP</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <header class="masthead">
+        <div class="shell masthead-inner">
+            <h1>داشبورد پایش <bdi>HTTP</bdi></h1>
+            <div class="session-tools">
+                <p class="endpoint">سرور <bdi id="api-address" dir="ltr"></bdi></p>
+                <button id="logout" type="button" class="secondary" hidden>خروج</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="shell">
+        <p id="config-message" class="message error" role="alert" hidden></p>
+        <p id="mock-note" class="mock-note" hidden>در اجرای محلی با Prism، ثبت‌نام ذخیره نمی‌شود و ورود پاسخ نمونهٔ قرارداد را برمی‌گرداند.</p>
+        <div id="auth" class="panel-grid">
+            <section class="panel" aria-labelledby="login-title">
+                <h2 id="login-title" tabindex="-1">ورود</h2>
+                <form id="login-form">
+                    <fieldset>
+                        <legend class="sr-only">اطلاعات ورود</legend>
+                        <label for="login-username">نام کاربری</label>
+                        <input id="login-username" name="username" dir="ltr" autocomplete="username" required>
+                        <label for="login-password">گذرواژه</label>
+                        <input id="login-password" name="password" dir="ltr" type="password"
+                            autocomplete="current-password" required>
+                        <button type="submit">ورود به داشبورد</button>
+                    </fieldset>
+                </form>
+                <p id="login-message" class="message" role="status"></p>
+            </section>
+
+            <section class="panel" aria-labelledby="register-title">
+                <h2 id="register-title">ثبت‌نام</h2>
+                <form id="register-form">
+                    <fieldset>
+                        <legend class="sr-only">اطلاعات حساب جدید</legend>
+                        <label for="register-username">نام کاربری</label>
+                        <input id="register-username" name="username" dir="ltr" autocomplete="username"
+                            aria-describedby="username-hint" required>
+                        <small id="username-hint">۳ تا ۳۲ کاراکتر از حروف انگلیسی، عدد یا زیرخط</small>
+                        <label for="register-password">گذرواژه</label>
+                        <input id="register-password" name="password" dir="ltr" type="password"
+                            autocomplete="new-password" aria-describedby="password-hint" required>
+                        <small id="password-hint">۸ تا ۶۴ کاراکتر</small>
+                        <button type="submit">ساخت حساب</button>
+                    </fieldset>
+                </form>
+                <p id="register-message" class="message" role="status"></p>
+            </section>
+        </div>
+
+        <div id="dashboard" hidden>
+            <section class="panel" aria-labelledby="urls-title">
+                <div class="section-header">
+                    <h2 id="urls-title" tabindex="-1">آدرس‌های پایش</h2>
+                    <button id="refresh-urls" type="button" class="secondary">دریافت مجدد فهرست</button>
+                </div>
+
+                <form id="monitor-form">
+                    <fieldset>
+                        <legend id="monitor-legend">ثبت آدرس جدید</legend>
+                        <div class="form-grid">
+                            <div>
+                                <label for="monitor-url">آدرس اینترنتی</label>
+                                <input id="monitor-url" name="url" type="url" dir="ltr"
+                                    placeholder="https://example.com" maxlength="2048" required>
+                            </div>
+                            <div>
+                                <label for="monitor-interval">بازهٔ پایش (ثانیه)</label>
+                                <input id="monitor-interval" name="interval_seconds" type="number" dir="ltr"
+                                    min="30" max="300" step="1" value="60" required>
+                            </div>
+                            <div>
+                                <label for="monitor-threshold">آستانهٔ خطا</label>
+                                <input id="monitor-threshold" name="failure_threshold" type="number" dir="ltr"
+                                    min="0" max="100" step="1" value="3" required>
+                            </div>
+                        </div>
+                        <div class="actions">
+                            <button id="save-monitor" type="submit">ثبت آدرس</button>
+                            <button id="cancel-edit" type="button" class="secondary" hidden>انصراف</button>
+                        </div>
+                    </fieldset>
+                </form>
+                <p id="monitor-message" class="message" role="status"></p>
+                <p id="urls-message" class="message" role="status"></p>
+                <ul id="urls-list" class="monitor-list" aria-label="آدرس‌های ثبت‌شده"></ul>
+            </section>
+
+            <section class="panel" aria-labelledby="reports-title">
+                <h2 id="reports-title">گزارش آدرس</h2>
+                <form id="reports-form" class="report-form">
+                    <div>
+                        <label for="report-url">آدرس</label>
+                        <select id="report-url" name="url_id" dir="ltr" required></select>
+                    </div>
+                    <div>
+                        <label for="report-date">تاریخ (UTC)</label>
+                        <input id="report-date" name="date" type="date" dir="ltr" required>
+                    </div>
+                    <button id="load-reports" type="submit">دریافت گزارش</button>
+                </form>
+            </section>
+
+            <div class="panel-grid">
+                <section class="panel" aria-labelledby="statistics-title">
+                    <h2 id="statistics-title">آمار روزانه</h2>
+                    <p id="statistics-message" class="message" role="status"></p>
+                    <div id="statistics-data" hidden>
+                        <p id="statistics-date" class="muted"></p>
+                        <dl class="stats">
+                            <div><dt>کل بررسی‌ها</dt><dd id="total-checks"></dd></div>
+                            <div><dt>موفق</dt><dd id="successful-checks"></dd></div>
+                            <div><dt>ناموفق</dt><dd id="failed-checks"></dd></div>
+                        </dl>
+                        <div id="statistics-chart" class="chart" aria-hidden="true">
+                            <div><span>موفق</span><div class="track"><div id="successful-bar" class="bar success"></div></div></div>
+                            <div><span>ناموفق</span><div class="track"><div id="failed-bar" class="bar danger"></div></div></div>
+                        </div>
+                    </div>
+                </section>
+                <section class="panel" aria-labelledby="alerts-title">
+                    <h2 id="alerts-title">هشدارها</h2>
+                    <p id="alerts-message" class="message" role="status"></p>
+                    <ul id="alerts-list" class="alerts-list"></ul>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <template id="monitor-template">
+        <li class="monitor">
+            <div class="monitor-header">
+                <bdi class="monitor-address" dir="ltr"></bdi>
+                <span class="status"></span>
+            </div>
+            <dl class="monitor-details">
+                <div><dt>بازهٔ پایش</dt><dd class="interval"></dd></div>
+                <div><dt>آستانهٔ خطا</dt><dd class="threshold"></dd></div>
+                <div><dt>آخرین بررسی (UTC)</dt><dd class="last-check"></dd></div>
+                <div><dt>کد HTTP</dt><dd class="last-status"></dd></div>
+                <div><dt>خطاهای متوالی</dt><dd class="failures"></dd></div>
+            </dl>
+            <button type="button" class="secondary edit-monitor">ویرایش تنظیمات</button>
+        </li>
+    </template>
+</body>
+</html>
